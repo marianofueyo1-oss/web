@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Acerca de mí</title>
+  <style>
+    :root {
+      --accent: #00c2ff;
+      --bg1: #06283d;
+      --bg2: #256d85;
+    }
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:#fff;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      box-sizing:border-box;
+      animation: bgShift 8s ease-in-out infinite alternate;
+    }
+    .card{
+      width:100%;
+      max-width:720px;
+      background: rgba(255,255,255,0.06);
+      padding:20px;
+      border-radius:12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+      backdrop-filter: blur(6px);
+    }
+    h1{ margin:0 0 6px 0; font-size:1.8rem }
+    p.lead{ margin:0 0 14px 0; opacity:0.95 }
+    form{ display:flex; flex-direction:column; gap:8px; margin-top:12px }
+    input, textarea, button{
+      border-radius:8px; border:0; padding:10px; font-size:1rem;
+    }
+    input, textarea{ background: rgba(255,255,255,0.12); color:#fff }
+    button{
+      background: linear-gradient(90deg,#00c2ff,#3be8ff);
+      color:#002b3a; font-weight:700; cursor:pointer;
+      transition: transform .12s ease;
+    }
+    button:active{ transform: translateY(1px) }
+    @keyframes bgShift {
+      from{ filter: hue-rotate(0deg) }
+      to{ filter: hue-rotate(25deg) }
+    }
+    /* animación simple */
+    .avatar{
+      width:88px; height:88px; border-radius:50%;
+      background: linear-gradient(90deg,#fff4,#fff0);
+      display:inline-block; margin-right:12px; vertical-align:middle;
+    }
+    .row{ display:flex; align-items:center }
+    @media (max-width:480px){
+      .row{ flex-direction:column; gap:12px; align-items:flex-start }
+      .avatar{ margin-right:0 }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="row">
+      <div class="avatar" aria-hidden="true"></div>
+      <div>
+        <h1>Gali — Estudiante</h1>
+        <p class="lead">Apasionado por electrónica, desarrollo de apps y mitología.</p>
+      </div>
+    </div>
+
+    <section aria-labelledby="contacto">
+      <h3 id="contacto">Contacto</h3>
+      <form onsubmit="handleSubmit(event)">
+        <input id="nombre" type="text" placeholder="Tu nombre" required />
+        <input id="email" type="email" placeholder="Tu email" required />
+        <textarea id="mensaje" rows="4" placeholder="Mensaje..." required></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+      <p id="status" aria-live="polite" style="margin-top:10px"></p>
+    </section>
+  </div>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const email  = document.getElementById('email').value.trim();
+      const mensaje = document.getElementById('mensaje').value.trim();
+      const status = document.getElementById('status');
+      status.textContent = 'Enviando... (simulado)';
+      // No es necesario enviar a servidor; mostramos que se recibio.
+      setTimeout(()=> {
+        status.textContent = `Gracias ${nombre}. Tu mensaje fue recibido.`;
+        document.querySelector('form').reset();
+      }, 800);
+    }
+  </script>
+</body>
+</html>
